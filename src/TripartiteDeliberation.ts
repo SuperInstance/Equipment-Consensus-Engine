@@ -9,6 +9,13 @@
 
 import type { PerspectiveType, PerspectiveOpinion } from './ConsensusEngine';
 
+// Re-exported so that index.ts can re-export it. Without this, `PerspectiveType`
+// is imported into this module but never exported, and index.ts's
+// `export { type PerspectiveType } from './TripartiteDeliberation'` fails to
+// compile with TS2459 -- which failed the whole build and therefore aborted
+// prepublishOnly, shipping a tarball with no dist/ at all.
+export type { PerspectiveType };
+
 /**
  * The three tripartite perspectives
  */
@@ -419,7 +426,7 @@ export class TripartiteDeliberation {
   }
 
   private generatePathosVerdict(
-    proposition: string,
+    _proposition: string,
     characteristics: PathosCharacteristics,
     previousPathos?: PerspectiveOpinion
   ): string {
@@ -552,7 +559,7 @@ export class TripartiteDeliberation {
   }
 
   private generateLogosVerdict(
-    proposition: string,
+    _proposition: string,
     characteristics: LogosCharacteristics,
     previousLogos?: PerspectiveOpinion
   ): string {
@@ -709,7 +716,7 @@ export class TripartiteDeliberation {
   }
 
   private generateEthosVerdict(
-    proposition: string,
+    _proposition: string,
     characteristics: EthosCharacteristics,
     previousEthos?: PerspectiveOpinion
   ): string {

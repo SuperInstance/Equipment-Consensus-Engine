@@ -210,7 +210,7 @@ export class ConflictResolution {
    */
   private selectStrategy(
     conflict: ConflictRecord,
-    opinions: PerspectiveOpinion[]
+    _opinions: PerspectiveOpinion[]
   ): ResolutionStrategy {
     // Strategy selection based on conflict type
     const strategyMap: Record<ConflictType, ResolutionStrategy[]> = {
@@ -246,8 +246,8 @@ export class ConflictResolution {
    */
   private selectAlternativeStrategy(
     failedStrategy: ResolutionStrategy,
-    conflict: ConflictRecord,
-    previousResult: ResolutionResult
+    _conflict: ConflictRecord,
+    _previousResult: ResolutionResult
   ): ResolutionStrategy {
     // Find next strategy in preferred order
     const currentIndex = this.config.preferredStrategies.indexOf(failedStrategy);
@@ -299,7 +299,7 @@ export class ConflictResolution {
    * Applies weighted voting strategy
    */
   private applyWeightedVoting(
-    conflict: ConflictRecord,
+    _conflict: ConflictRecord,
     opinions: PerspectiveOpinion[]
   ): ResolutionResult {
     // Calculate weighted scores
@@ -372,7 +372,7 @@ export class ConflictResolution {
    * Applies reframing strategy
    */
   private applyReframing(
-    conflict: ConflictRecord,
+    _conflict: ConflictRecord,
     opinions: PerspectiveOpinion[]
   ): ResolutionResult {
     // Generate reframed propositions
@@ -421,7 +421,7 @@ export class ConflictResolution {
    * Applies compromise strategy
    */
   private applyCompromise(
-    conflict: ConflictRecord,
+    _conflict: ConflictRecord,
     opinions: PerspectiveOpinion[]
   ): ResolutionResult {
     const mediation = this.mediateBetweenPerspectives(opinions);
@@ -449,7 +449,7 @@ export class ConflictResolution {
    * Applies conditional approval strategy
    */
   private applyConditionalApproval(
-    conflict: ConflictRecord,
+    _conflict: ConflictRecord,
     opinions: PerspectiveOpinion[]
   ): ResolutionResult {
     const conditions = this.generateConditions(opinions);
@@ -493,7 +493,7 @@ export class ConflictResolution {
    * Applies perspective dominance strategy
    */
   private applyPerspectiveDominance(
-    conflict: ConflictRecord,
+    _conflict: ConflictRecord,
     opinions: PerspectiveOpinion[]
   ): ResolutionResult {
     // Find the perspective with highest weighted confidence
@@ -547,7 +547,7 @@ export class ConflictResolution {
    * Identifies focus areas for extended deliberation
    */
   private identifyFocusAreas(
-    conflict: ConflictRecord,
+    _conflict: ConflictRecord,
     opinions: PerspectiveOpinion[]
   ): string[] {
     const areas: string[] = [];
