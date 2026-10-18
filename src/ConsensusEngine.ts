@@ -7,7 +7,7 @@
  * @module ConsensusEngine
  */
 
-import { TripartiteDeliberation, type TripartitePerspective, type PerspectiveAnalysis } from './TripartiteDeliberation';
+import { TripartiteDeliberation } from './TripartiteDeliberation';
 import { WeightCalculator, type DomainType, type WeightProfile } from './WeightCalculator';
 import { ConflictResolution, type ConflictRecord, type ResolutionResult } from './ConflictResolution';
 
@@ -115,7 +115,7 @@ export interface AuditEntry {
   /** Timestamp of the entry */
   timestamp: Date;
   /** Type of action recorded */
-  action: 'deliberation_start' | 'round_complete' | 'conflict_detected' | 'conflict_resolved' | 'consensus_reached' | 'timeout' | 'error';
+  action: 'deliberation_start' | 'round_complete' | 'conflict_detected' | 'conflict_resolved' | 'consensus_reached' | 'deliberation_complete' | 'timeout' | 'error';
   /** Detailed description */
   description: string;
   /** Associated data */
@@ -203,7 +203,9 @@ export class ConsensusEngine {
       confidenceThreshold: config.confidenceThreshold ?? 0.7,
       includeDissent: config.includeDissent ?? true,
       domain: config.domain ?? 'balanced',
-      customWeights: config.customWeights,
+      // `exactOptionalPropertyTypes` forbids writing an explicit `undefined`
+      // into an optional property, so spread the key in only when supplied.
+      ...(config.customWeights !== undefined ? { customWeights: config.customWeights } : {}),
       enableAudit: config.enableAudit ?? true,
       timeout: config.timeout ?? 30000,
     };
@@ -293,7 +295,9 @@ export class ConsensusEngine {
         perspectives: finalOpinions,
         rounds,
         resolvedConflicts,
-        dissentingOpinions,
+        // `dissentingOpinions` is optional and may be undefined here; under
+        // exactOptionalPropertyTypes the key must be omitted, not set to undefined.
+        ...(dissentingOpinions !== undefined ? { dissentingOpinions } : {}),
         auditTrail: [...this.auditTrail],
         metadata: {
           durationMs,
@@ -409,7 +413,7 @@ export class ConsensusEngine {
   /**
    * Generates a challenge from one perspective to another
    */
-  private generateChallenge(challenger: PerspectiveType, targetOpinion: PerspectiveOpinion): string {
+  private generateChallenge(challenger: PerspectiveType, _targetOpinion: PerspectiveOpinion): string {
     const challengeTemplates: Record<PerspectiveType, string[]> = {
       pathos: [
         `Does this decision truly serve the emotional needs of those affected?`,
@@ -435,7 +439,7 @@ export class ConsensusEngine {
   /**
    * Generates a response to a challenge
    */
-  private generateResponse(responder: PerspectiveType, challenge: string): string {
+  private generateResponse(responder: PerspectiveType, _challenge: string): string {
     const responseTemplates: Record<PerspectiveType, string[]> = {
       pathos: [
         `The emotional impact has been carefully considered through empathy analysis.`,
@@ -461,7 +465,7 @@ export class ConsensusEngine {
   /**
    * Evaluates whether a response is satisfactory
    */
-  private evaluateResponse(challenge: string, response: string, challenger: PerspectiveType): boolean {
+  private evaluateResponse(_challenge: string, response: string, _challenger: PerspectiveType): boolean {
     // Simplified evaluation - in practice this would be more sophisticated
     return response.length > 20 && response.includes('considered');
   }
@@ -639,7 +643,9 @@ export class ConsensusEngine {
       timestamp: new Date(),
       action,
       description,
-      data,
+      // Same `exactOptionalPropertyTypes` rule as above: omit the key rather
+      // than writing an explicit undefined.
+      ...(data !== undefined ? { data } : {}),
     });
   }
 
