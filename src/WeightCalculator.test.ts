@@ -2,7 +2,7 @@
  * Tests for WeightCalculator — domain-specific perspective weight calculation
  */
 import { describe, it, expect, beforeEach } from 'vitest';
-import { WeightCalculator, DomainType, WeightProfile } from './WeightCalculator';
+import { WeightCalculator, DomainType } from './WeightCalculator';
 
 describe('WeightCalculator', () => {
   let calc: WeightCalculator;

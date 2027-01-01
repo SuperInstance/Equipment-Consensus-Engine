@@ -91,7 +91,9 @@ describe('ConsensusEngine', () => {
         context: 'With rigor',
       });
 
-      const firstRound = result.rounds[0];
+      // Non-null assertion: the test already asserts below that a first round
+      // with cross-examinations exists, and indexing rounds[0] is the point.
+      const firstRound = result.rounds[0]!;
       expect(firstRound.crossExaminations.length).toBeGreaterThan(0);
       
       for (const ce of firstRound.crossExaminations) {
